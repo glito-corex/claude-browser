@@ -1,0 +1,440 @@
+# Fichier genere par brand/generate_workflow.py : ne pas modifier a la main.
+# Compile Chromium depuis ses sources en 16 etapes enchainees (limite de 6 h
+# par job). Recette : https://github.com/ungoogled-software/ungoogled-chromium-windows (BSD-3-Clause).
+name: build-browser
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-browser
+  cancel-in-progress: false
+
+jobs:
+  build-1:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: false
+          from_artifact: false
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-2:
+    needs: build-1
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-3:
+    needs: build-2
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-4:
+    needs: build-3
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-5:
+    needs: build-4
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-6:
+    needs: build-5
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-7:
+    needs: build-6
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-8:
+    needs: build-7
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-9:
+    needs: build-8
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-10:
+    needs: build-9
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-11:
+    needs: build-10
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-12:
+    needs: build-11
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-13:
+    needs: build-12
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-14:
+    needs: build-13
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-15:
+    needs: build-14
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  build-16:
+    needs: build-15
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ungoogled-software/ungoogled-chromium-windows
+          ref: 605b889833622c8886334b148c7719ddaef1b856
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          path: claude
+      - name: Brancher l'identite Claude Browser
+        run: python claude/brand/apply.py hook .
+      - uses: ./.github/actions/prepare
+      - name: Installer Pillow
+        run: python -m pip install pillow==12.0.0
+      - id: stage
+        uses: ./.github/actions/stage
+        with:
+          finished: ${{ join(needs.*.outputs.finished) }}
+          from_artifact: true
+    outputs:
+      finished: ${{ steps.stage.outputs.finished }}
+  package:
+    needs: build-16
+    if: needs.build-16.outputs.finished == 'true'
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: chromium
+          path: chromium
+      - name: Assembler et tester avec le navigateur compile
+        shell: pwsh
+        run: ./scripts/package.ps1 -InputDir chromium -OutputDir dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: claude-browser-windows-x64
+          path: dist
+          retention-days: 30
+  incomplete:
+    needs: build-16
+    if: needs.build-16.outputs.finished != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Compilation inachevee apres 16 etapes."
+          exit 1
