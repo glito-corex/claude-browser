@@ -61,6 +61,10 @@ def message_ids(source, grd):
     """Identifiants de traduction calcules par grit, dans l'ordre du fichier."""
     sys.path.insert(0, str(source / 'tools' / 'grit'))
     from grit import grd_reader
+    from grit.node import misc
+    # La validation evalue les conditions <if>, qui exigent les variables de
+    # compilation. On veut au contraire tous les messages, sans les evaluer.
+    misc.GritNode.ValidateUniqueIds = lambda self: None
     root = grd_reader.Parse(str(grd), debug=False)
     return [node.GetCliques()[0].GetId()
             for node in root.Preorder() if node.name == 'message']

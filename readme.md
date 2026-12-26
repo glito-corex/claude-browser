@@ -1,10 +1,10 @@
-# Claude-Nav
+﻿# Claude-Nav
 
 Navigateur autonome pilotable par une IA compatible MCP, ecrit en Rust au-dessus
 d'un Chromium officiel.
 
 **En developpement : le serveur MCP n'existe pas encore.** Voir
-[docs/architecture.md](docs/architecture.md).
+[docs/architecture.md](docs/architecture.md) et [docs/compilation.md](docs/compilation.md).
 
 ## Compiler et tester (Windows)
 
